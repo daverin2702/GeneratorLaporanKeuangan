@@ -636,7 +636,7 @@ let anNr = [], anLr = [], anRs = [], anCv = [], anHeadNL = [], anHeadR = [];
 function renderAnalisa(P) {
   const U = +$('anUnit').value || 1, uLbl = U === 1 ? 'Rp' : U === 1000 ? 'Rp.000,-' : 'Rp juta';
   const lb = P.map(p => p.label.replace('Per ', ''));
-  const f2 = x => x == null || !isFinite(x) ? '–' : x.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const f2 = x => x == null || !isFinite(x) ? '–' : (Math.abs(x) < 0.005 ? 0 : x).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fu = x => fmt(Math.round(x / U));
   const ann = p => 12 / p.months;
   const div = (a, b) => b ? a / b * 100 : null;
