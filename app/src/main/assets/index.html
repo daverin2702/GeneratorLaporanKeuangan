@@ -77,7 +77,7 @@ h2,.h5,.h6{color:var(--bs-body-color)}
 .rpc-res{background:linear-gradient(135deg,#0b1f4b,#1d3a85);color:#fff}
 .rpc-res .big{font-family:"Red Hat Display",sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;white-space:nowrap}
 .rpc-res .lbl{font-size:.8125rem;color:#c9d3ee}
-.mpills .nav-link{font-size:.8125rem;font-weight:700;padding:.5rem .25rem;min-height:40px;color:var(--bs-secondary-color)}
+.mpills{flex-wrap:wrap}.mpills .nav-link{font-size:.8125rem;font-weight:700;padding:.5rem .25rem;min-height:40px;color:var(--bs-secondary-color)}
 .mpills .nav-link.active{background:var(--mg);color:#fff}
 .paper.proj .st{min-width:0}.paper.proj .st td:first-child,.paper.proj .st th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:230px}
 .st th.act,.st td.act{background:#f3f4f8}.st th.pj{color:#0b1f4b}
@@ -94,7 +94,7 @@ h2,.h5,.h6{color:var(--bs-body-color)}
 .tbl td.n,.tbl th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 footer{font-size:.8125rem}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
-@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff!important}.navbar,.hero,.side-col,.kpis,.nav-tabs,.no-print,footer,#tab-rasio,#tab-riset{display:none!important}.rpc{border:1px solid #ccc!important;page-break-before:always}.rpc-res{color:#000;background:#eee!important}.lift{margin:0}.col-print{width:100%!important;flex:0 0 100%!important;max-width:100%!important}.tab-content>.tab-pane{display:block!important;opacity:1!important}#m-rpc,#m-wcto,#m-nta,#m-cf,#tab-rasio,#tab-riset{display:none!important}#projCard,#anCard{page-break-before:always}.card{border:0!important;box-shadow:none!important}.card-body{padding:0!important}.paper{border:0;page-break-after:always;overflow:visible}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff!important}.navbar,.hero,.side-col,.kpis,.nav-tabs,.no-print,footer,#tab-rasio,#tab-riset{display:none!important}.rpc{border:1px solid #ccc!important;page-break-before:always}.rpc-res{color:#000;background:#eee!important}.lift{margin:0}.col-print{width:100%!important;flex:0 0 100%!important;max-width:100%!important}.tab-content>.tab-pane{display:block!important;opacity:1!important}#m-rpc,#m-wcto,#m-nta,#m-cf,#m-tpc,#tab-rasio,#tab-riset{display:none!important}#projCard,#anCard{page-break-before:always}.card{border:0!important;box-shadow:none!important}.card-body{padding:0!important}.paper{border:0;page-break-after:always;overflow:visible}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -223,7 +223,7 @@ footer{font-size:.8125rem}
         <div class="card shadow-sm rpc" id="rpcCard">
           <div class="card-header rpc-h py-3">
             <h2 class="h5 mb-0 text-white">Simulasi Kredit Maksimal</h2>
-            <div class="small" style="color:#c9d3ee">RPC · WCTO · NTA · Cash Flow</div>
+            <div class="small" style="color:#c9d3ee">RPC · WCTO · NTA · Cash Flow · TPC</div>
           </div>
           <div class="card-body">
             <div class="row g-2 no-print">
@@ -240,6 +240,7 @@ footer{font-size:.8125rem}
               <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#m-wcto" type="button" role="tab">WCTO</button></li>
               <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#m-nta" type="button" role="tab">NTA</button></li>
               <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#m-cf" type="button" role="tab">Cash Flow</button></li>
+              <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#m-tpc" type="button" role="tab" id="tpcPill">TPC</button></li>
             </ul>
             <div class="tab-content pt-3">
               <div class="tab-pane fade show active" id="m-sum" role="tabpanel">
@@ -267,6 +268,25 @@ footer{font-size:.8125rem}
                 <div class="row g-2 no-print mb-2"><div class="col-6"><label class="form-label" for="ntaPct">Porsi pembiayaan bank</label><div class="input-group"><input id="ntaPct" type="number" class="form-control" value="70" step="5" min="1" max="100"><span class="input-group-text">%</span></div></div></div>
                 <table class="table table-sm rpc-t mb-2"><tbody id="ntaT"></tbody></table>
                 <p class="small text-body-secondary mb-0">NTA (Net Trading Asset) = kas + piutang usaha + persediaan − hutang usaha, diproyeksikan ke akhir tahun pertama kredit. Kredit = porsi bank × NTA proyeksi − kredit modal kerja yang sudah ada.</p>
+              </div>
+              <div class="tab-pane fade" id="m-tpc" role="tabpanel">
+                <div class="alert alert-secondary py-2 small mb-2" id="tpcWarn">TPC dipakai untuk kredit <b>investasi</b>. Ubah "Tujuan kredit" ke Investasi agar ikut menentukan rekomendasi.</div>
+                <div class="row g-2 no-print mb-2">
+                  <div class="col-12"><label class="form-label">Aset yang dihitung (dari neraca terakhir)</label>
+                    <div class="d-flex flex-wrap gap-3 small">
+                      <div class="form-check"><input class="form-check-input tpcA" type="checkbox" id="tpc_tanah" value="tanah" checked><label class="form-check-label" for="tpc_tanah">Tanah</label></div>
+                      <div class="form-check"><input class="form-check-input tpcA" type="checkbox" id="tpc_bangunan" value="bangunan" checked><label class="form-check-label" for="tpc_bangunan">Bangunan</label></div>
+                      <div class="form-check"><input class="form-check-input tpcA" type="checkbox" id="tpc_mesin" value="mesin"><label class="form-check-label" for="tpc_mesin">Mesin</label></div>
+                      <div class="form-check"><input class="form-check-input tpcA" type="checkbox" id="tpc_kendaraan" value="kendaraan"><label class="form-check-label" for="tpc_kendaraan">Kendaraan</label></div>
+                      <div class="form-check"><input class="form-check-input tpcA" type="checkbox" id="tpc_peralatan" value="peralatan"><label class="form-check-label" for="tpc_peralatan">Peralatan</label></div>
+                    </div></div>
+                  <div class="col-6"><label class="form-label" for="tpcBasis">Dasar nilai</label><select id="tpcBasis" class="form-select"><option value="cost">Harga perolehan</option><option value="net">Nilai buku (setelah penyusutan)</option></select></div>
+                  <div class="col-6"><label class="form-label" for="tpcPct">Porsi pembiayaan bank</label><div class="input-group"><input id="tpcPct" type="number" class="form-control" value="70" step="5" min="1" max="100"><span class="input-group-text">%</span></div></div>
+                  <div class="col-6"><label class="form-label" for="tpcAdd">Tambahan biaya proyek (juta)</label><input id="tpcAdd" type="number" class="form-control" value="0" min="0"></div>
+                  <div class="col-6 d-flex align-items-end"><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="tpcNet" checked><label class="form-check-label small" for="tpcNet">Kurangi hutang bank jk. panjang</label></div></div>
+                </div>
+                <table class="table table-sm rpc-t mb-2"><tbody id="tpcT"></tbody></table>
+                <p class="small text-body-secondary mb-0">TPC (Total Project Cost) = nilai tanah dan bangunan (serta aset lain yang dipilih) di neraca terakhir, ditambah biaya proyek baru bila ada. Bank membiayai paling banyak porsi tersebut; sisanya menjadi dana sendiri (self financing). Hutang bank jangka panjang yang sudah membiayai aset ini dikurangkan supaya tidak dibiayai dua kali.</p>
               </div>
               <div class="tab-pane fade" id="m-cf" role="tabpanel">
                 <div class="row g-2 no-print mb-2"><div class="col-6"><label class="form-label" for="dscrMin">DSCR minimal</label><div class="input-group"><input id="dscrMin" type="number" class="form-control" value="1.25" step="0.05" min="1"><span class="input-group-text">×</span></div></div></div>
@@ -556,7 +576,7 @@ function generate(p) {
     const bs = {
       kas, piutang, persediaan, alLain,
       alTotal: kas + piutang + persediaan + alLain,
-      cost: { ...cost }, faCost, faAkum, faNet: faCost - faAkum,
+      cost: { ...cost }, akum: { ...akum }, faCost, faAkum, faNet: faCost - faAkum,
       hutangUsaha, hbST, hbLain: 0, hjpLain,
       hlTotal: hutangUsaha + hbST + hjpLain,
       loanLT, hjpLainLong, hpTotal: loanLT + hjpLainLong,
@@ -842,10 +862,16 @@ function credit(P, p) {
   let cfMax = 0;
   if (minD(0) >= dmin) { let lo = 0, hi = Math.max(1e8, pr0.revA0 * 20); for (let t = 0; t < 45; t++) { const mid = (lo + hi) / 2; if (minD(mid) >= dmin) lo = mid; else hi = mid; } cfMax = roundDown(lo, 1e6); }
   const cf = { dmin, max: cfMax, d0: minD(0) };
-  return { n, met, rA, growth, wcto, nta, cf };
+  // TPC: nilai tanah & bangunan (dan aset lain yang dipilih) di neraca terakhir
+  const net = $('tpcBasis').value === 'net';
+  const items = [...document.querySelectorAll('.tpcA:checked')].map(el => { const c = el.value; return [FA_LABEL[c], net ? L.bs.cost[c] - (L.bs.akum ? L.bs.akum[c] : 0) : L.bs.cost[c]]; });
+  const add = num('tpcAdd') * 1e6, tpcV = items.reduce((s, x) => s + x[1], 0) + add, tpcP = num('tpcPct') / 100;
+  const hjp = $('tpcNet').checked ? L.bs.loanLT : 0;
+  const tpc = { items, add, tpcV, tpcP, bank: tpcV * tpcP, hjp, self: tpcV * (1 - tpcP), net, max: Math.max(0, roundDown(tpcV * tpcP - hjp, 1e6)) };
+  return { n, met, rA, growth, wcto, nta, cf, tpc };
 }
 function renderCredit(P, p) {
-  const RS = renderRPC(P), C = credit(P, p), { wcto, nta, cf } = C;
+  const RS = renderRPC(P), C = credit(P, p), { wcto, nta, cf, tpc } = C;
   $('wctoT').innerHTML =
     trow('', 'Proyeksi pendapatan tahun ke-1', rp(wcto.ann1)) + trow('', 'Biaya tunai setahun (HPP + biaya operasional)', rp(wcto.biaya)) +
     trow('', 'Hari piutang (DSO)', days(pr(P).dso)) + trow('+', 'Hari persediaan (DIO)', days(pr(P).dio)) + trow('−', 'Hari hutang usaha (DPO)', days(pr(P).dpo)) +
@@ -867,19 +893,28 @@ function renderCredit(P, p) {
     trow('', 'DSCR terendah dengan plafon ini', isFinite(minDscr) ? minDscr.toLocaleString('id-ID', { maximumFractionDigits: 2 }) + '×' : '–');
 
   const cap = Math.min(RS.max, cf.max), need = Math.max(wcto.max, nta.max), mk = $('tujuan').value === 'mk';
-  const rec = mk ? Math.min(cap, need) : cap;
+  const rec = mk ? Math.min(cap, need) : Math.min(cap, tpc.max);
+  $('tpcT').innerHTML = tpc.items.map(([l, v], i) => trow(i ? '+' : '', l + (tpc.net ? ' (nilai buku)' : ' (harga perolehan)'), rp(v))).join('') +
+    (tpc.add ? trow('+', 'Tambahan biaya proyek baru', rp(tpc.add)) : '') +
+    trow('=', 'Total Project Cost (TPC)', rp(tpc.tpcV), 'sum') +
+    trow('×', 'Porsi pembiayaan bank', num('tpcPct') + '%') + trow('=', 'Pembiayaan bank maksimal', rp(tpc.bank)) +
+    trow('−', 'Hutang bank jangka panjang yang ada', rp(tpc.hjp)) +
+    trow('=', 'Plafon maksimal TPC', rp(tpc.max), 'hl') +
+    trow('', 'Dana sendiri / self financing (' + (100 - num('tpcPct')) + '%)', rp(tpc.self));
+  $('tpcWarn').style.display = mk ? '' : 'none';
   const methods = [
     ['RPC ' + num('rpcPct') + '%', 'Kemampuan bayar', RS.max, true],
     ['Cash Flow', 'Kemampuan bayar (DSCR)', cf.max, true],
     ['WCTO', 'Kebutuhan modal kerja', wcto.max, mk],
-    ['NTA', 'Kebutuhan modal kerja', nta.max, mk]
+    ['NTA', 'Kebutuhan modal kerja', nta.max, mk],
+    ['TPC ' + num('tpcPct') + '%', 'Nilai tanah & bangunan (investasi)', tpc.max, !mk]
   ];
   $('sumT').innerHTML = methods.map(([a, b, v, use]) => `<tr class="${use ? '' : 'text-body-tertiary'}"><td class="fw-bold">${a}</td><td class="small">${b}${use ? '' : ' (tidak dipakai)'}</td><td class="n${v === rec && use ? ' text-success fw-bold' : ''}">${rp(v)}</td></tr>`).join('');
   $('recRes').innerHTML = resBox('Plafon rekomendasi · ' + (mk ? 'modal kerja' : 'investasi'), rec,
     rec > 0 ? `Angsuran ±${rp(angsuran(rec, C.n, C.met, C.rA))}/bulan · ${C.n} bulan · ${C.rA}% ${C.met}` : 'Belum ada ruang kredit baru menurut metode di atas.');
   $('recNote').textContent = mk
     ? 'Rekomendasi = nilai terkecil antara kemampuan bayar (RPC, Cash Flow) dan kebutuhan modal kerja terbesar (WCTO, NTA). Kredit tidak boleh melebihi kebutuhan maupun kemampuan bayar.'
-    : 'Untuk kredit investasi, rekomendasi = nilai terkecil antara RPC dan Cash Flow; WCTO dan NTA hanya untuk kredit modal kerja.';
+    : 'Untuk kredit investasi, rekomendasi = nilai terkecil antara kemampuan bayar (RPC, Cash Flow) dan batas TPC (porsi bank × nilai tanah & bangunan). WCTO dan NTA hanya untuk kredit modal kerja.';
   const aj = num('plafon') * 1e6;
   if (aj > 0) {
     const ang = angsuran(aj, C.n, C.met, C.rA), ok = aj <= rec;

@@ -37,7 +37,7 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.${{ github.run_number }}
-          name: Generator Laporan Keuangan v1.1.${{ github.run_number }}
+          tag_name: v1.2.${{ github.run_number }}
+          name: Generator Laporan Keuangan v1.2.${{ github.run_number }}
           body: APK siap pasang. Unduh GeneratorLaporanKeuangan.apk di bawah.
           files: GeneratorLaporanKeuangan.apk
