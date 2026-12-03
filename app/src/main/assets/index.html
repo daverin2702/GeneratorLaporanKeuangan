@@ -82,13 +82,19 @@ h2,.h5,.h6{color:var(--bs-body-color)}
 .paper.proj .st{min-width:0}.paper.proj .st td:first-child,.paper.proj .st th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:230px}
 .st th.act,.st td.act{background:#f3f4f8}.st th.pj{color:#0b1f4b}
 .st tr.dscr td{font-style:italic}.st td.bad{color:#c00e51;font-weight:700}
+.an-t{min-width:0}.an-t th{font-size:11px;white-space:normal;vertical-align:bottom;background:#e7e9ef;border:1px solid #9aa3b5!important;text-align:center}
+.an-t td{border-left:1px solid #c8cdd8;font-size:12px}.an-t td.c{text-align:center}.an-t th.sh,.an-t td.sh{color:#444;font-size:11px;min-width:62px}
+.an-t tr.secrow td{text-align:center;padding-top:6px}.an-t tr.subt td{font-style:italic;font-weight:700}.an-t tr.xrow td{color:#333}
+.an-t td.ul{white-space:nowrap;color:#333}.an-t td.mk{font-weight:700;font-size:15px}.an-t td.mk.yes{color:#0a7a40}.an-t td.mk.no{color:#c00e51}
+.paper.an .st td:first-child,.paper.an .st th:first-child{position:static;min-width:0}.paper.an .st td:nth-child(2),.paper.an .st th:nth-child(2){position:sticky;left:0;background:#fff;z-index:1;min-width:210px}.paper.an .st th:nth-child(2){background:#e7e9ef}
+.paper.an .st.cv td:first-child,.paper.an .st.cv th:first-child{position:sticky;left:0;background:#fff;min-width:260px}.paper.an .st.cv td:nth-child(2),.paper.an .st.cv th:nth-child(2){position:static;min-width:0}
 .rpc-sim tr.on td{background:rgba(224,17,95,.08);font-weight:700}
 @media(min-width:1400px){.rpc{position:sticky;top:16px}}
 .note{font-size:11px;color:#555;margin-top:14px}
 .tbl td.n,.tbl th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 footer{font-size:.8125rem}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
-@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff!important}.navbar,.hero,.side-col,.kpis,.nav-tabs,.no-print,footer,#tab-rasio,#tab-riset{display:none!important}.rpc{border:1px solid #ccc!important;page-break-before:always}.rpc-res{color:#000;background:#eee!important}.lift{margin:0}.col-print{width:100%!important;flex:0 0 100%!important;max-width:100%!important}.tab-content>.tab-pane{display:block!important;opacity:1!important}#m-rpc,#m-wcto,#m-nta,#m-cf,#tab-rasio,#tab-riset{display:none!important}#projCard{page-break-before:always}.card{border:0!important;box-shadow:none!important}.card-body{padding:0!important}.paper{border:0;page-break-after:always;overflow:visible}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff!important}.navbar,.hero,.side-col,.kpis,.nav-tabs,.no-print,footer,#tab-rasio,#tab-riset{display:none!important}.rpc{border:1px solid #ccc!important;page-break-before:always}.rpc-res{color:#000;background:#eee!important}.lift{margin:0}.col-print{width:100%!important;flex:0 0 100%!important;max-width:100%!important}.tab-content>.tab-pane{display:block!important;opacity:1!important}#m-rpc,#m-wcto,#m-nta,#m-cf,#tab-rasio,#tab-riset{display:none!important}#projCard,#anCard{page-break-before:always}.card{border:0!important;box-shadow:none!important}.card-body{padding:0!important}.paper{border:0;page-break-after:always;overflow:visible}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -271,6 +277,24 @@ footer{font-size:.8125rem}
           </div>
         </div>
       </div>
+      </div>
+      <div class="card shadow-sm mt-3" id="anCard">
+        <div class="card-header bg-transparent pt-3 border-0">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div><h2 class="h5 fw-bold mb-1">IV. Analisa Kuantitatif</h2><div class="small text-body-secondary" id="anInfo"></div></div>
+            <div class="no-print" style="min-width:170px"><label class="form-label" for="anUnit">Satuan angka</label><select id="anUnit" class="form-select"><option value="1">Rupiah penuh</option><option value="1000" selected>Rp.000 (ribuan)</option><option value="1000000">Rp juta</option></select></div>
+          </div>
+          <ul class="nav nav-tabs mt-3" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#a-nr" type="button" role="tab">Neraca</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#a-lr" type="button" role="tab">Laba Rugi</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#a-rs" type="button" role="tab">Rasio &amp; Covenant</button></li>
+          </ul>
+        </div>
+        <div class="card-body tab-content pt-0">
+          <div class="tab-pane fade show active" id="a-nr" role="tabpanel"><div class="paper proj an" id="aNR"></div></div>
+          <div class="tab-pane fade" id="a-lr" role="tabpanel"><div class="paper proj an" id="aLR"></div></div>
+          <div class="tab-pane fade" id="a-rs" role="tabpanel"><div class="paper proj an" id="aRS"></div></div>
+        </div>
       </div>
       <div class="card shadow-sm mt-3" id="projCard">
         <div class="card-header bg-transparent pt-3 border-0">
@@ -567,7 +591,7 @@ if (typeof module !== 'undefined') module.exports = { generate, TYPES };
 <script>
 {
 const $ = id => document.getElementById(id);
-const fmt = n => n == null ? '' : (n < 0 ? '(' + Math.abs(n).toLocaleString('id-ID') + ')' : n.toLocaleString('id-ID'));
+const fmt = n => n == null ? '' : (n = n || 0, n < 0 ? '(' + Math.abs(n).toLocaleString('id-ID') + ')' : n.toLocaleString('id-ID'));
 const pct = x => (x * 100).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = n => { const a = Math.abs(n); return (n < 0 ? '−' : '') + 'Rp' + (a >= 1e12 ? (a / 1e12).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' T' : a >= 1e9 ? (a / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' M' : (a / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' jt'); };
@@ -607,6 +631,123 @@ function params() {
   };
 }
 
+// ===== ANALISA KUANTITATIF =====
+let anNr = [], anLr = [], anRs = [], anCv = [], anHeadNL = [], anHeadR = [];
+function renderAnalisa(P) {
+  const U = +$('anUnit').value || 1, uLbl = U === 1 ? 'Rp' : U === 1000 ? 'Rp.000,-' : 'Rp juta';
+  const lb = P.map(p => p.label.replace('Per ', ''));
+  const f2 = x => x == null || !isFinite(x) ? '–' : x.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fu = x => fmt(Math.round(x / U));
+  const ann = p => 12 / p.months;
+  const div = (a, b) => b ? a / b * 100 : null;
+  const name = esc($('nama').value || 'NAMA USAHA'), tag = '<small>Data simulasi — bukan laporan keuangan resmi</small>';
+  $('anInfo').textContent = `${P.length} periode · satuan ${uLbl} · jumlah hari periode terakhir ${P[P.length - 1].months * 30} (basis 360 hari)`;
+  anHeadNL = []; P.forEach((p, i) => { anHeadNL.push(lb[i], 'Sharing pos %'); if (i) anHeadNL.push('Trend periode %'); });
+
+  // Header tabel bergaya spreadsheet bank
+  const head = `<tr><th class="c">No.</th><th style="text-align:left">KETERANGAN</th>${P.map((p, i) => `<th>${esc(lb[i])}</th><th class="sh">Sharing pos %</th>${i ? '<th class="sh">Trend periode %</th>' : ''}`).join('')}</tr>`;
+  const build = (defs, base, trendAnn, store) => {
+    let no = 0; store.length = 0;
+    return defs.map(d => {
+      const [label, fn, cls] = d;
+      if (!fn) { no = 0; store.push({ label, vals: null }); return `<tr class="secrow"><td></td><td class="l"><b>${label}</b></td>${P.map((p, i) => `<td></td><td></td>${i ? '<td></td>' : ''}`).join('')}</tr>`; }
+      no++;
+      const vals = [], cells = P.map((p, i) => {
+        const v = fn(p), sh = div(v, base(p));
+        vals.push(Math.round(v / U), sh == null ? '' : +sh.toFixed(2));
+        let tr = '';
+        if (i) { const pv = fn(P[i - 1]), t = trendAnn ? div(v * ann(p), pv * ann(P[i - 1])) : div(v, pv); vals.push(t == null ? '' : +t.toFixed(2)); tr = `<td class="n sh">${t == null ? '–' : f2(t)}</td>`; }
+        return `<td class="n">${fu(v)}</td><td class="n sh">${f2(sh)}</td>${tr}`;
+      }).join('');
+      store.push({ label, vals, cls });
+      return `<tr class="${cls || ''}"><td class="c">${no}</td><td class="l">${label}</td>${cells}</tr>`;
+    }).join('');
+  };
+  const A = p => p.bs.totalAktiva;
+  const nrDefs = [
+    ['AKTIVA'],
+    ['Kas &amp; Bank', p => p.bs.kas], ['Surat Berharga', () => 0], ['Piutang Usaha / Dagang', p => p.bs.piutang], ['Persediaan Barang', p => p.bs.persediaan],
+    ['Uang Muka', () => 0], ['Akt. Lancar Lainnya', p => p.bs.alLain], ['Jumlah Aktiva Lancar', p => p.bs.alTotal, 'subt'],
+    ['Tanah', p => p.bs.cost.tanah], ['Bangunan', p => p.bs.cost.bangunan], ['Mesin - mesin', p => p.bs.cost.mesin], ['Kendaraan', p => p.bs.cost.kendaraan],
+    ['Peralatan Usaha', p => p.bs.cost.peralatan], ['Aktiva Tetap Lainnya', p => p.bs.cost.lainnya], ['(Akm. Penyusutan)', p => -p.bs.faAkum],
+    ['Jumlah Aktiva Tetap', p => p.bs.faNet, 'subt'], ['TOTAL AKTIVA', A, 'grand'],
+    ['PASSIVA'],
+    ['Hutang Dagang', p => p.bs.hutangUsaha], ['Hutang Bank Jk. Pendek', p => p.bs.hbST], ['Hutang Bank Lainnya', p => p.bs.hbLain], ['Hutang Jk. Pendek Lainnya', p => p.bs.hjpLain],
+    ['Jumlah Hutang Lancar', p => p.bs.hlTotal, 'subt'], ['Hutang Bank Jk. Panjang', p => p.bs.loanLT], ['Hutang Jk. Panjang Lainnya', p => p.bs.hjpLainLong],
+    ['Jumlah Hutang Jk. Panjang', p => p.bs.hpTotal, 'subt'], ['Total Seluruh Hutang', p => p.bs.totalHutang, 'subt'],
+    ['Prive', p => -p.is.prive], ['Modal', p => p.bs.modal], ['Laba Ditahan', p => p.bs.ld], ['Laba Tahun Berjalan', p => p.bs.lb],
+    ['Jumlah Modal Sendiri', p => p.bs.ekuitas, 'subt'], ['TOTAL PASSIVA', p => p.bs.totalPasiva, 'grand']
+  ];
+  const nrBody = build(nrDefs, A, false, anNr);
+  const extra = (l, f) => `<tr class="xrow"><td></td><td class="l">${l}</td>${P.map((p, i) => `<td class="n">${f(p)}</td><td></td>${i ? '<td></td>' : ''}`).join('')}</tr>`;
+  const kes = extra('<i>Keseimbangan</i>', p => fmt(Math.round(p.bs.selisih / U))) +
+    extra('NWC (aktiva lancar − hutang lancar)', p => fu(p.bs.alTotal - p.bs.hlTotal)) +
+    extra('Prosentase Hutang Bank', p => f2(div(p.bs.hbST + p.bs.hbLain + p.bs.loanLT, p.bs.totalPasiva)) + '%');
+  anNr.push({ label: 'Keseimbangan', vals: P.map(p => p.bs.selisih) });
+  $('aNR').innerHTML = `<div class="hdr">${name}<br>ANALISA KUANTITATIF — NERACA${tag}</div><div class="text-end" style="font-size:11px">${uLbl}</div><div class="scroll"><table class="st an-t">${head}${nrBody}${kes}</table></div><div class="note">Sharing pos % = pos ÷ total aktiva (atau total passiva). Trend periode % = posisi saat ini ÷ posisi periode sebelumnya × 100.</div>`;
+
+  const R = p => p.is.rev;
+  const lrDefs = [
+    ['Penjualan Bersih', p => p.is.rev], ['Harga Pokok Penjualan', p => p.is.hpp], ['Laba Kotor', p => p.is.lk, 'subt'],
+    ['Biaya Adm. Penj. Umum', p => p.is.opex], ['Laba Operasional', p => p.is.lo, 'subt'], ['Biaya Bunga', p => p.is.interest], ['Biaya Penyusutan', p => p.is.dep],
+    ['Biaya Lain-lain', () => 0], ['Pend. stlh Biaya Bunga dan Penyusutan', p => p.is.lnon, 'subt'], ['Penghasilan Lainnya', p => p.is.otherInc],
+    ['Pend. sblm Pajak (EBT)', p => p.is.lsp, 'subt'], ['Pajak', p => p.is.tax], ['Laba Bersih', p => p.is.lst, 'grand']
+  ];
+  $('aLR').innerHTML = `<div class="hdr">${name}<br>ANALISA KUANTITATIF — LABA RUGI DEBITUR POSISI ${P.length} PERIODE TERAKHIR${tag}</div><div class="text-end" style="font-size:11px">${uLbl}</div><div class="scroll"><table class="st an-t">${head}${build(lrDefs, R, true, anLr)}</table></div><div class="note">Sharing pos % = pos ÷ penjualan bersih. Trend periode % dihitung dari angka yang disetahunkan, sehingga periode berjalan (kurang dari 12 bulan) bisa dibandingkan dengan tahun penuh.</div>`;
+
+  // Rasio keuangan + ulasan
+  const days = p => p.months * 30;
+  const ratios = [
+    ['Net Working Capital', p => p.bs.alTotal - p.bs.hlTotal, 'rp'],
+    ['Likw.: Current Ratio (CR)', p => div(p.bs.alTotal, p.bs.hlTotal), '%'],
+    ['Quick Ratio (QR)', p => div(p.bs.alTotal - p.bs.persediaan, p.bs.hlTotal), '%', 1],
+    ['Solvabilitas (DER)', p => div(p.bs.totalHutang, p.bs.ekuitas), '%'],
+    ['Profit Margin (PM)', p => div(p.is.lst, p.is.rev), '%'],
+    ['ICR (laba operasional ÷ bunga)', p => p.is.interest ? p.is.lo / p.is.interest : null, 'x'],
+    ['DOR (hari piutang)', p => p.is.rev ? p.bs.piutang / p.is.rev * days(p) : 0, 'd'],
+    ['DOI (hari persediaan)', p => p.is.hpp ? p.bs.persediaan / p.is.hpp * days(p) : 0, 'd'],
+    ['UM (hari uang muka)', () => 0, 'd'],
+    ['WCTO (DOR + DOI + UM)', p => (p.is.rev ? p.bs.piutang / p.is.rev * days(p) : 0) + (p.is.hpp ? p.bs.persediaan / p.is.hpp * days(p) : 0), 'd'],
+    ['DOP (hari hutang dagang)', p => p.is.hpp ? p.bs.hutangUsaha / p.is.hpp * days(p) : 0, 'd']
+  ];
+  const fr = (v, k) => v == null || !isFinite(v) ? '–' : k === 'rp' ? fu(v) : k === '%' ? f2(v) + '%' : k === 'x' ? f2(v) + '×' : Math.round(v).toLocaleString('id-ID');
+  const ulas = vs => { if (vs.length < 2) return '–'; const a = vs[vs.length - 2], b = vs[vs.length - 1]; if (a == null || b == null) return 'Tetap'; const ra = Math.round(a * 100), rb = Math.round(b * 100); return rb > ra ? 'Menunjukkan kenaikan' : rb < ra ? 'Menunjukkan penurunan' : 'Tetap'; };
+  anRs = []; anHeadR = [...lb, 'Ulasan'];
+  const rsRows = ratios.map(([l, f, k], i) => { const vs = P.map(f); anRs.push({ label: l, vals: [...vs.map(v => v == null ? '' : k === 'rp' ? Math.round(v / U) : +v.toFixed(2)), ulas(vs)] }); return `<tr><td class="c">${i + 1}</td><td class="l">${l}</td>${vs.map(v => `<td class="n">${fr(v, k)}</td>`).join('')}<td class="l ul">${ulas(vs)}</td></tr>`; }).join('');
+
+  // Covenant / parameter kelayakan (periode terakhir; arus disetahunkan)
+  const L = P[P.length - 1], Pv = P[P.length - 2], Pv2 = P[P.length - 3], a = ann(L);
+  const ebitda = (L.is.lsp + L.is.interest + L.is.dep) * a, ebit = (L.is.lsp + L.is.interest) * a, bunga = L.is.interest * a, pokok = L.is.principal * a;
+  const roa = p => div(p.is.lst * ann(p), p.bs.totalAktiva), pm = p => div(p.is.lst, p.is.rev), gr = (p, q) => div(p.is.rev * ann(p), q.is.rev * ann(q));
+  const cv = [
+    ['Debt To Equity Ratio', '< 150%', div(L.bs.totalHutang, L.bs.ekuitas), v => v < 150],
+    ['Interest Coverage Ratio', '> 150%', L.is.interest ? L.is.lo / L.is.interest * 100 : null, v => v > 150, 'tanpa beban bunga'],
+    ['Current Ratio', '> 140%', div(L.bs.alTotal, L.bs.hlTotal), v => v > 140],
+    ['Quick Ratio', '> 35%', div(L.bs.alTotal - L.bs.persediaan, L.bs.hlTotal), v => v > 35],
+    ['EBITDA / (Hutang Jangka Menengah + Hutang Jangka Panjang)', '≥ 40%', L.bs.hpTotal ? ebitda / L.bs.hpTotal * 100 : null, v => v >= 40, 'tidak ada hutang jk. panjang'],
+    ['EBITDA / (Kewajiban Bunga + Pokok 1 Tahun YAD)', '≥ 50%', bunga + pokok ? ebitda / (bunga + pokok) * 100 : null, v => v >= 50, 'tidak ada kewajiban'],
+    ['EBIT / Bunga', '> 150%', bunga ? ebit / bunga * 100 : null, v => v > 150, 'tanpa beban bunga'],
+    ['Equity / Total Asset', '≥ 50%', div(L.bs.ekuitas, L.bs.totalAktiva), v => v >= 50],
+    ['ROA Tahun Ini > ROA Tahun Lalu', Pv ? f2(roa(Pv)) + '%' : '–', Pv ? roa(L) : null, v => v > roa(Pv), 'butuh 2 periode', true],
+    ['PM Tahun Ini > PM Tahun Lalu', Pv ? f2(pm(Pv)) + '%' : '–', Pv ? pm(L) : null, v => v > pm(Pv), 'butuh 2 periode', true],
+    ['Pertumbuhan Sales Tahun Ini > Pertumbuhan Sales Tahun Lalu', Pv2 ? f2(gr(Pv, Pv2)) + '%' : '–', Pv2 ? gr(L, Pv) : null, v => v > gr(Pv, Pv2), 'butuh 3 periode', true]
+  ];
+  anCv = []; let ok = 0, tot = 0;
+  const cvRows = cv.map(([l, s, v, test, none, cmp]) => {
+    let mark, val, pass = null;
+    if (v == null || !isFinite(v)) { if (cmp) { mark = '–'; val = none; } else { pass = true; mark = '√'; val = none; } }
+    else { pass = test(v); mark = pass ? '√' : '×'; val = f2(v) + '%'; }
+    if (pass != null) { tot++; if (pass) ok++; }
+    anCv.push({ label: l, vals: [s, val, mark] });
+    return `<tr><td class="l">${l}</td><td class="n">${s}</td><td class="n">${val}</td><td class="c mk ${pass === false ? 'no' : pass ? 'yes' : ''}">${mark}</td></tr>`;
+  }).join('');
+  $('aRS').innerHTML = `<div class="hdr">${name}<br>RASIO-RASIO KEUANGAN${tag}</div><div class="scroll"><table class="st an-t">
+      <tr><th class="c">No</th><th style="text-align:left">KETERANGAN</th>${lb.map(x => `<th>${esc(x)}</th>`).join('')}<th style="text-align:left">ULASAN ATAS MASING-MASING PARAMETER</th></tr>${rsRows}</table></div>
+    <div class="scroll mt-3"><table class="st an-t cv">
+      <tr><th style="text-align:left">PARAMETER (posisi ${esc(lb[lb.length - 1])})</th><th>Syarat / Pembanding</th><th>Nilai</th><th class="c">Hasil</th></tr>${cvRows}
+      <tr class="grand"><td class="l">Parameter terpenuhi</td><td></td><td class="n">${ok} dari ${tot}</td><td class="c">${ok === tot ? '√' : ''}</td></tr></table></div>
+    <div class="note">Hari dihitung dengan basis 360 (periode ${L.months} bulan = ${L.months * 30} hari). EBITDA, EBIT, bunga, pokok, dan ROA periode berjalan disetahunkan. Untuk parameter perbandingan, kolom "Syarat / Pembanding" berisi nilai periode sebelumnya. Pokok 1 tahun YAD diperkirakan dari cicilan pokok hutang bank periode terakhir.</div>`;
+}
 let model = null, isRows = [], bsRows = [];
 function rpcCalc(P) {
   const pc = num('rpcPct') / 100, usePrive = $('rpcPrive').checked;
@@ -872,6 +1013,7 @@ function render() {
   _pr = project(P, p, { n: 12, met: 'anuitas', rA: 10, g: 12, growth: 0, plafon: 0 });
   const CR = renderCredit(P, p), RS = CR.RS;
   renderProjection(P, p, CR.C, CR.rec);
+  renderAnalisa(P);
   // Kartu ringkasan (periode terakhir; pertumbuhan disetahunkan)
   const ann = x => x.is.rev * 12 / x.months;
   const gr = prev ? ann(L) / ann(prev) - 1 : null;
@@ -916,7 +1058,7 @@ function flash(t) {
 function tsv() {
   const P = model.periods, name = $('nama').value;
   const blk = (title, rows, hd = P.map(p => p.label)) => [name, title, ['', ...hd].join('\t'), ...rows.map(r => [r.label, ...(r.vals || [])].join('\t'))].join('\n');
-  return [blk('LAPORAN LABA RUGI (SIMULASI)', isRows), blk('NERACA (SIMULASI)', bsRows), blk('SIMULASI KREDIT MAKSIMAL', creditRows, ['Nilai']), blk('PROYEKSI LABA RUGI (SIMULASI)', projRows, projHead), blk('CASH FLOW SPREADSHEET (SIMULASI)', cfRows, projHead)].join('\n\n');
+  return [blk('LAPORAN LABA RUGI (SIMULASI)', isRows), blk('NERACA (SIMULASI)', bsRows), blk('SIMULASI KREDIT MAKSIMAL', creditRows, ['Nilai']), blk('PROYEKSI LABA RUGI (SIMULASI)', projRows, projHead), blk('CASH FLOW SPREADSHEET (SIMULASI)', cfRows, projHead), blk('ANALISA KUANTITATIF - NERACA', anNr, anHeadNL), blk('ANALISA KUANTITATIF - LABA RUGI', anLr, anHeadNL), blk('RASIO-RASIO KEUANGAN', anRs, anHeadR), blk('PARAMETER KELAYAKAN', anCv, ['Syarat / Pembanding', 'Nilai', 'Hasil'])].join('\n\n');
 }
 const APP = !!(window.Android && window.Android.isApp);
 $('copy').onclick = async () => {
@@ -928,7 +1070,7 @@ $('xls').onclick = () => {
   try {
     const P = model.periods, name = esc($('nama').value);
     const t = (title, rows, hd = P.map(p => p.label)) => `<tr><td colspan="${hd.length + 1}"><b>${name}</b></td></tr><tr><td colspan="${hd.length + 1}"><b>${title}</b></td></tr><tr><td></td>${hd.map(h => `<td><b>${esc(h)}</b></td>`).join('')}</tr>` + rows.map(r => `<tr><td>${'&nbsp;'.repeat(r.ind * 4)}${/tot|grand|hd/.test(r.cls) ? '<b>' + esc(r.label) + '</b>' : esc(r.label)}</td>${(r.vals || []).map(x => r.cls === 'pcrow' ? `<td>${x == null ? '' : x + '%'}</td>` : typeof x === 'number' ? `<td style="mso-number-format:'\\#\\,\\#\\#0'">${x}</td>` : `<td>${x == null ? '' : esc(x)}</td>`).join('')}</tr>`).join('');
-    const html = `<html><head><meta charset="utf-8"></head><body><table>${t('LAPORAN LABA RUGI (SIMULASI)', isRows)}<tr><td></td></tr>${t('NERACA (SIMULASI)', bsRows)}<tr><td></td></tr>${t('SIMULASI KREDIT MAKSIMAL', creditRows, ['Nilai'])}<tr><td></td></tr>${t('PROYEKSI LABA RUGI (SIMULASI)', projRows, projHead)}<tr><td></td></tr>${t('CASH FLOW SPREADSHEET (SIMULASI)', cfRows, projHead)}</table></body></html>`;
+    const html = `<html><head><meta charset="utf-8"></head><body><table>${t('LAPORAN LABA RUGI (SIMULASI)', isRows)}<tr><td></td></tr>${t('NERACA (SIMULASI)', bsRows)}<tr><td></td></tr>${t('SIMULASI KREDIT MAKSIMAL', creditRows, ['Nilai'])}<tr><td></td></tr>${t('PROYEKSI LABA RUGI (SIMULASI)', projRows, projHead)}<tr><td></td></tr>${t('CASH FLOW SPREADSHEET (SIMULASI)', cfRows, projHead)}<tr><td></td></tr>${t('ANALISA KUANTITATIF - NERACA', anNr, anHeadNL)}<tr><td></td></tr>${t('ANALISA KUANTITATIF - LABA RUGI', anLr, anHeadNL)}<tr><td></td></tr>${t('RASIO-RASIO KEUANGAN', anRs, anHeadR)}<tr><td></td></tr>${t('PARAMETER KELAYAKAN', anCv, ['Syarat / Pembanding', 'Nilai', 'Hasil'])}</table></body></html>`;
     const fname = ($('nama').value || 'laporan').replace(/[^\w]+/g, '_') + '_simulasi.xls';
     if (APP) { Android.saveFile(fname, '\ufeff' + html, 'application/vnd.ms-excel'); return; }
     const a = document.createElement('a');
@@ -945,7 +1087,7 @@ $('resetR').onclick = () => { fillRanges(); render(); };
 $('type').onchange = () => { fillRanges(); render(); };
 $('bentuk').onchange = () => { $('nama').value = $('nama').value.replace(/^(PT|CV|UD|KOPERASI)\s/i, PREFIX[$('bentuk').value].toUpperCase() + ' '); render(); };
 let tmr;
-['rpcCard', 'projCard'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(render, 200); }));
+['rpcCard', 'projCard', 'anCard'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(render, 200); }));
  $('f').addEventListener('input', e => { if (e.target.id === 'type' || e.target.id === 'bentuk') return; clearTimeout(tmr); tmr = setTimeout(render, 250); });
 
 if (APP) document.querySelector('footer').textContent = 'Data yang dihasilkan adalah simulasi untuk latihan dan pengujian, bukan laporan keuangan resmi.';
